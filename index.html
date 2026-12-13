@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UC-14 میانہ پورہ — بلاک ایٹلس</title>
+<meta name="description" content="یونین کونسل 14 میانہ پورہ (سیالکوٹ) — 19 مردم شماری بلاکس، کوڈز، آبادی اور محلِ وقوع">
+<meta name="theme-color" content="#0f2a4a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="UC-14 Atlas">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="appbar">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s-6.5-5.6-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.4 12 21 12 21z"/>
+      <circle cx="12" cy="10.4" r="2.4"/>
+    </svg>
+  </div>
+  <div class="t">
+    <h1>یونین کونسل 14 — میانہ پورہ</h1>
+    <div class="s">ضلع سیالکوٹ · 19 بلاکس · آبادی 20,746</div>
+  </div>
+  <span class="pill latin" id="netpill">offline‑ready</span>
+</header>
+
+<main>
+  <!-- ============ MAP ============ -->
+  <section class="view on" id="v-map">
+    <div class="mapctrl">
+      <input type="search" id="q" placeholder="تلاش: کوڈ، علاقہ…" autocomplete="off" aria-label="تلاش">
+      <select id="fc" aria-label="سرکل">
+        <option value="">تمام سرکل</option>
+        <option value="01">سرکل 01</option>
+        <option value="02">سرکل 02</option>
+        <option value="06">سرکل 06</option>
+        <option value="07">سرکل 07</option>
+      </select>
+    </div>
+    <div class="chipsrow" id="chips"></div>
+
+    <div id="mapwrap">
+      <div id="stage">
+        <img class="base" src="basemap.jpg" alt="Sialkot base map (OpenStreetMap)">
+        <svg id="leaders" aria-hidden="true"></svg>
+        <div id="pins"></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:var(--c01)"></i>سرکل 01 — آگوکی/شہاب پورہ روڈ</span>
+      <span><i style="background:var(--c02)"></i>سرکل 02 — نیو میانہ پورہ/رورس روڈ</span>
+      <span><i style="background:var(--c06)"></i>سرکل 06 — ڈیفنس/میانہ پورہ ایسٹ</span>
+      <span><i style="background:var(--c07)"></i>سرکل 07 — مبارک پورہ/جناح سٹریٹ</span>
+    </div>
+    <div class="mapnote">نشانات محلِ وقوع بتاتے ہیں — بلاک کی سرکاری حدود نہیں۔ نقشہ: © OpenStreetMap contributors</div>
+  </section>
+
+  <!-- ============ LIST ============ -->
+  <section class="view" id="v-list">
+    <div class="listhead">
+      <h2>بلاک فہرست</h2>
+      <small id="listcount"></small>
+    </div>
+    <ul class="blocks" id="list"></ul>
+    <div class="summary">
+      <div>کل آبادی<b id="sum">20,746</b></div>
+      <div>کل بلاکس<b>19</b></div>
+      <div>سرکلز<b>04</b></div>
+    </div>
+    <div style="height:10px"></div>
+  </section>
+
+  <!-- ============ REPORT ============ -->
+  <section class="view" id="v-report">
+    <div class="pad">
+      <div class="tiles">
+        <button class="tile" id="rep-copy">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></span>
+          نقل کریں
+        </button>
+        <button class="tile" id="rep-share">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/></svg></span>
+          شیئر / WhatsApp
+        </button>
+      </div>
+
+      <div class="field">
+        <label>بلاک منتخب کریں</label>
+        <select id="rep-block"></select>
+      </div>
+      <div class="field">
+        <label>آپ کا نام / عہدہ (اختیاری)</label>
+        <input id="rep-who" placeholder="مثلاً: محمد احمد — پولنگ ایجنٹ">
+      </div>
+      <div class="field">
+        <label>مشاہدہ / کام</label>
+        <textarea id="rep-note" placeholder="مثلاً: بلاک میں ووٹر فہرست کی تصدیق، پولنگ اسٹیشن کا دورہ، شکایت…"></textarea>
+      </div>
+      <button class="btn primary" id="rep-gen" style="width:100%">رپورٹ بنائیں</button>
+      <div class="hint" style="margin-top:8px">رپورٹ صرف اسی آلے پر بنتی ہے — کوئی ڈیٹا باہر نہیں جاتا۔</div>
+      <div class="report-out" id="rep-out"></div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="view about" id="v-about">
+    <div class="pad">
+      <h2 style="margin-top:0">کوڈ کی ساخت</h2>
+      <p>پاکستان بیورو آف شماریات کا 9 ہندسوں کا جیو کوڈ: ضلع (3) + چارج (2) + سرکل (2) + بلاک (2)</p>
+      <div class="struct">
+        <div><b>178</b><small>ضلع سیالکوٹ</small></div>
+        <div><b>10</b><small>چارج</small></div>
+        <div><b>02</b><small>سرکل</small></div>
+        <div><b>03</b><small>بلاک</small></div>
+      </div>
+
+      <div class="info">
+        <b>انتخابی سیاق:</b> سیالکوٹ پنجاب لوکل گورنمنٹ انتخابات کے <b>پہلے مرحلے</b> میں ہے۔ کاغذاتِ نامزدگی <b>14–18 دسمبر 2026</b> اور پولنگ <b>7 فروری 2027</b>۔
+      </div>
+
+      <h2>انتخابی ٹائم لائن (مرحلہ 1)</h2>
+      <div class="timeline">
+        <div><b>10 دسمبر 2026</b>عوامی نوٹس / کاغذات دستیاب</div>
+        <div><b>14–18 دسمبر 2026</b>کاغذاتِ نامزدگی جمع کروانا</div>
+        <div><b>21–26 دسمبر 2026</b>اسکروٹنی</div>
+        <div><b>28 دسمبر 2026</b>نامزد امیدواروں کی فہرست</div>
+        <div><b>29 دسمبر – 1 جنوری</b>اپیل</div>
+        <div><b>8 جنوری 2027</b>دستبرداری کی آخری تاریخ</div>
+        <div><b>11 جنوری 2027</b>الیکشن نشانات</div>
+        <div><b>7 فروری 2027</b>پولنگ (8am–4pm)</div>
+      </div>
+      <p class="hint" style="margin-top:4px">اپنی ووٹر رجسٹریشن: شناختی کارڈ نمبر بغیر ڈیش کے <b>8300</b> پر SMS کریں۔</p>
+
+      <h2>اہم وضاحت</h2>
+      <div class="warn">
+        مردم شماری بلاک کی <b>سرکاری حدود</b> Google Maps/OSM پر نہیں ملتیں۔ یہ ایپ آپ کی حلقہ بندی PDF کے ڈیٹا (کوڈ، علاقہ، آبادی) پر مبنی ہے؛ نقشے کے نشانات صرف اُس علاقے کی طرف اشارہ کرتے ہیں۔ قانونی حد کے لیے <b>District Election Commissioner (Sialkot)</b> یا <b>Assistant Commissioner</b> سے آفیشل بلاک میپ لیں۔
+      </div>
+
+      <h2>ایپ کے بارے میں</h2>
+      <p>یہ ایک <b>Progressive Web App</b> ہے — انٹرنیٹ کے بغیر چلتی ہے، موبائل کی ہوم اسکرین پر لگائیں اور آف لائن استعمال کریں۔ ڈیٹا آپ کے آلے میں محفوظ ہے (کوئی سرور نہیں)۔<br>نسخہ 1.0.0</p>
+      <div style="height:14px"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ BOTTOM SHEET ============ -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <button class="close" id="sh-close" aria-label="بند کریں">✕</button>
+  <div class="body">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <span class="code" id="sh-code">178100101</span>
+      <span style="font-size:11px;color:#8494a9" id="sh-circle"></span>
+    </div>
+    <h3 id="sh-name">—</h3>
+    <div class="kv">
+      <div><b>آبادی</b><span id="sh-pop">—</span></div>
+      <div><b>ضلع</b><span id="sh-district">178</span></div>
+      <div><b>چارج</b><span id="sh-charge">10</span></div>
+      <div><b>سرکل</b><span id="sh-c">—</span></div>
+    </div>
+    <div style="font-size:12.5px;color:#51617a;margin-top:4px" id="sh-en"></div>
+    <div class="actions">
+      <a class="btn maps" id="sh-gmaps" target="_blank" rel="noopener">📍 Google Maps</a>
+      <a class="btn maps" id="sh-gearth" target="_blank" rel="noopener">🌍 Earth</a>
+    </div>
+    <div class="actions" style="margin-top:8px">
+      <button class="btn" id="sh-copy">کوڈ کاپی کریں</button>
+      <button class="btn" id="sh-report">رپورٹ میں شامل کریں</button>
+    </div>
+    <div class="coords" id="sh-coords"></div>
+  </div>
+</div>
+
+<!-- ============ TAB BAR ============ -->
+<nav class="tabbar">
+  <button class="on" data-view="map">
+    <svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v14L9 18l6 2.5L21 18V4l-6 2.5z"/><path d="M9 4v14M15 6.5v14"/></svg>
+    نقشہ
+  </button>
+  <button data-view="list">
+    <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+    فہرست
+  </button>
+  <button data-view="report">
+    <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+    رپورٹ
+  </button>
+  <button data-view="about">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+    معلومات
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

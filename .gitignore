@@ -1,0 +1,9 @@
+# dependencies / build output
+node_modules/
+capacitor/www/
+capacitor/android/
+capacitor/ios/
+*.apk
+*.aab
+.DS_Store
+Thumbs.db
